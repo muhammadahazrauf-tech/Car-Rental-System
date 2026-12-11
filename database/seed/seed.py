@@ -1,9 +1,4 @@
-"""Fills the database with 10,000 bookings (plus 200 cars and 500 customers).
 
-Run:  python database/seed/seed.py
-Safe to run again: it only deletes documents it created itself (seeded=True).
-Run validators.py first so every inserted document is checked by MongoDB.
-"""
 import datetime as dt
 import pathlib
 import random

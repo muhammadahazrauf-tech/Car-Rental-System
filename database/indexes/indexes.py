@@ -1,7 +1,4 @@
-"""Indexes for the queries the app really runs.
 
-Run once:  python database/indexes/indexes.py
-"""
 import pathlib
 import sys
 

@@ -1,0 +1,9 @@
+warning: in the working copy of 'database/indexes/indexes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'database/queries/concurrency_test.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'database/schema/validators.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'database/seed/seed.py', LF will be replaced by CRLF the next time Git touches it
+ database/indexes/indexes.py          | 3 [31m---[m
+ database/queries/concurrency_test.py | 6 [31m------[m
+ database/schema/validators.py        | 4 [31m----[m
+ database/seed/seed.py                | 5 [31m-----[m
+ 4 files changed, 18 deletions(-)

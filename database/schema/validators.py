@@ -1,8 +1,4 @@
-"""Schema validation: $jsonSchema rules for every collection.
 
-Run once:  python database/schema/validators.py
-MongoDB itself will now reject bad documents, even if the API has a bug.
-"""
 import pathlib
 import sys
 

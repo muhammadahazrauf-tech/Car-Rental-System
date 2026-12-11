@@ -1,10 +1,4 @@
-"""Concurrency test: 10 people try to book the same car for the same dates.
 
-Start the backend first, then run:  python database/queries/concurrency_test.py
-Expected: exactly 1 booking succeeds (201), the other 9 are rejected (409).
-This needs MongoDB running as a replica set (see README). The test books
-dates far in the future and cancels the winning booking afterwards.
-"""
 import datetime as dt
 import json
 import pathlib
