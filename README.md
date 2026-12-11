@@ -1,117 +1,164 @@
-# DriveEasy - Car Rental Management System
+# DriveEasy – Car Rental Management System
 
-React (Vite) frontend, Python Flask backend, MongoDB, and Gemini AI integration.
+A full-stack Car Rental Management System developed as a university group project using React.js, Flask, MongoDB, and Google Gemini AI.
 
+## Project Overview
+
+DriveEasy is a web-based car rental application that allows customers to explore available vehicles, make bookings, manage reservations, and receive AI-assisted vehicle recommendations.
+
+The system also provides administrative features for managing vehicles, bookings, and revenue reports.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend development server |
+| Python | Backend programming |
+| Flask | Backend API |
+| MongoDB | Database management |
+| Socket.IO | Real-time communication |
+| Google Gemini AI | AI assistant |
+| JWT | Authentication |
+
+## Main Features
+
+### Customer Features
+- User registration and login.
+- Browse available cars.
+- Search and filter vehicles.
+- Book vehicles for selected dates.
+- View booking history.
+- Cancel eligible bookings.
+- AI-powered car recommendations.
+
+### Admin Features
+- Add, update, and delete cars.
+- Manage customer bookings.
+- Monitor booking statistics.
+- Generate revenue reports.
+
+### AI Assistant
+The application includes a Gemini-powered AI assistant that allows customers to describe their requirements in natural language.
+
+For example:
+
+"I need an SUV for 6 people under 20,000."
+
+The assistant converts the request into search filters, retrieves matching vehicles through the backend, and generates a response.
+
+## Database Concepts Implemented
+
+This project demonstrates practical implementation of Advanced Database Management System concepts:
+
+- MongoDB schema validation.
+- Database indexing.
+- Query optimization using explain.
+- Aggregation pipelines.
+- Database transactions.
+- Concurrency control.
+- Data seeding.
+- Pagination.
+
+## Project Structure
+
+```text
+Car-Rental-System/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── contexts/
+│   │   ├── hooks/
+│   │   └── pages/
+│   └── package.json
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── app.py
+│   └── requirements.txt
+│
+├── database/
+│   ├── indexes/
+│   ├── queries/
+│   ├── schema/
+│   └── seed/
+│
+├── .gitignore
+└── README.md
 ```
-car-rental-system/
-├── frontend/   React app (pages, components, api.js)
-├── backend/    app.py, config/, routes/, controllers/, middleware/, utils/, .env
-└── database/   schema/validators.py, indexes/indexes.py, seed/seed.py, queries/
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/muhammadahazrauf-tech/Car-Rental-System.git
+cd Car-Rental-System
 ```
 
-Use the full path to your Python in PowerShell (the plain `python` on this PC is sqlmap's):
+### 2. Backend Setup
 
-```
-$py = "C:\Path\To\Python\python.exe"
-```
-
-## 1. MongoDB as a replica set (needed for transactions)
-
-Transactions do not work on a standalone MongoDB. Run a one-node replica set on port 27018
-(your normal 27017 server can stay as it is). Terminal A, leave it open:
-
-```
-mkdir C:\data\rs0
-& "C:\Program Files\MongoDB\Server\8.0\bin\mongod.exe" --dbpath C:\data\rs0 --port 27018 --replSet rs0
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r backend/requirements.txt
 ```
 
-Change `8.0` to your version folder. Then, once only, open Compass, connect to
-`mongodb://localhost:27018/?directConnection=true`, open the shell at the bottom and run:
+Create a `backend/.env` file and configure the required environment variables:
 
-```
-rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "localhost:27018" }] })
-```
-
-Then set this line in `backend/.env`:
-
-```
-MONGO_URI=mongodb://localhost:27018/?replicaSet=rs0
+```env
+MONGO_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
 ```
 
-(If you skip this, the app still runs on a standalone server but prints "Transactions: OFF".)
+### 3. Frontend Setup
 
-## 2. Database scripts (run from the project root, not in the website)
+Open a separate terminal:
 
-```
-& $py -m pip install -r backend\requirements.txt
-& $py database\schema\validators.py        # 1. validation rules
-& $py database\seed\seed.py                # 2. 10,000 bookings + 200 cars + 500 users
-& $py database\queries\explain.py          # 3. before/after index test (screenshot it)
-```
-
-## 3. Run the app
-
-```
-cd backend
-& $py app.py                               # terminal B
+```bash
 cd frontend
 npm install
-npm run dev                                # terminal C  ->  http://localhost:5173
+npm run dev
 ```
 
-Admin login: `admin@carrental.com` / `admin123`. Seeded customers: `customer0@seed.com` / `password123`.
+### 4. Run the Backend
 
-## 4. Concurrency test (backend must be running)
+Open another terminal from the project root:
 
+```bash
+cd backend
+python app.py
 ```
-& $py database\queries\concurrency_test.py
-```
 
-10 parallel requests for the same car and dates: exactly 1 succeeds, 9 are rejected.
+Make sure MongoDB is running and properly configured. A replica set is required for transaction support.
 
-## Where each lab feature lives
+## Learning Outcomes
 
-| Feature           | File                                                                              |
-| ----------------- | --------------------------------------------------------------------------------- |
-| Validation        | database/schema/validators.py                                                     |
-| Indexes + explain | database/indexes/indexes.py, database/queries/explain.py                          |
-| Aggregation       | backend/controllers/report_controller.py (admin Reports section)                  |
-| Transaction       | backend/config/db.py (run_transaction), backend/controllers/booking_controller.py |
-| Concurrency       | booking_controller.book_car + database/queries/concurrency_test.py                |
-| Access control    | backend/middleware/auth.py (JWT + admin role check)                               |
-| Large data        | database/seed/seed.py, pagination in car/booking controllers                      |
+Through this project, we gained practical experience in:
 
-## AI assistant (Gemini)
+- Full-stack web application development.
+- Frontend and backend integration.
+- REST API development.
+- MongoDB database design.
+- Authentication and authorization.
+- Database transactions and concurrency.
+- AI integration using Gemini API.
+- Version control using Git and GitHub.
 
-A floating "Ask AI" button on the website lets a logged-in customer describe a trip in plain words
-("SUV for 6 people under 20000"). Flow: Gemini turns the sentence into search filters, the backend
-validates them and runs the MongoDB query itself, then Gemini writes a short reply about the real cars found.
-Gemini never reads or writes the database directly.
+## Project Information
 
-1. Get a free key at https://aistudio.google.com/apikey
-2. Paste it in `backend/.env`: `GEMINI_API_KEY=your_key_here`
-3. Restart the backend.
+**Project Name:** DriveEasy – Car Rental Management System
 
-- Without a key (or if Gemini is down or out of quota) it falls back to a simple keyword search, so the demo still works. Each reply is tagged "Gemini" or "basic search".
-- `GEMINI_MODELS` lists models to try in order. Google renames and retires models often, so if you see "basic search" with a key set, check the backend log and update the names from the AI Studio model list.
-- The free tier may use prompts to improve Google products, and only the customer's message and public car details are sent. No names, emails or bookings.
-- Limits: login required, 15 messages per minute per user, 400 characters per message. Each chat is saved in the `ai_logs` collection.
-- Code: `backend/services/gemini.py`, `backend/controllers/ai_controller.py`, `frontend/src/components/AiAssistant.jsx`.
+**Project Type:** University Group Project
 
-## API
+**Team Size:** 2 Members
 
-| Method          | Route                                                                 | Access         |
-| --------------- | --------------------------------------------------------------------- | -------------- |
-| POST            | /api/auth/register, /api/auth/login                                   | public         |
-| GET             | /api/auth/me                                                          | logged in      |
-| GET             | /api/cars?page=&limit=&search=&type=&available=true                   | public         |
-| GET             | /api/cars/:id/booked-dates                                            | public         |
-| POST/PUT/DELETE | /api/cars, /api/cars/:id                                              | admin          |
-| POST            | /api/bookings                                                         | logged in      |
-| GET             | /api/bookings/my                                                      | logged in      |
-| GET             | /api/bookings?page=&limit=&status=                                    | admin          |
-| PATCH           | /api/bookings/:id/cancel                                              | owner or admin |
-| POST            | /api/ai/chat                                                          | logged in      |
-| GET             | /api/stats, /api/reports/revenue-by-type, /monthly-revenue, /top-cars | admin          |
+**Supervision:** Developed under the supervision of our course instructor Muhammad Moiz Rashad.
 
-Car Rental Management System using React, Flask, MongoDB and Gemini AI.
+**Repository:** [GitHub – Car Rental Management System](https://github.com/muhammadahazrauf-tech/Car-Rental-System)
